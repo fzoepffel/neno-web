@@ -1,10 +1,9 @@
 card,entry,lemma,gender,rank
-w-etre,être,être,,1
-w-avoir,avoir,avoir,,3
-genus-endung-l-eau,l'eau,eau,,194
-w-probleme,le problème,problème,m,245
-w-courage,le courage,courage,m,664
-w-phrase,une phrase,phrase,f,812
-w-magasin,le magasin,magasin,m,1042
-ff-lycee,le lycée,lycée,m,1068
-grundwortschatz-le-bruit,le bruit,bruit,m,1130
+w-etre,être,être,,4
+w-avoir,avoir,avoir,,7
+w-probleme,le problème,problème,m,117
+w-affaire,une affaire,affaire,f,228
+w-marcher,marcher,marcher,,301
+w-niveau,le niveau,niveau,m,425
+w-experience,une expérience,expérience,f,721
+genus-endung-le-mouvement,le mouvement,mouvement,m,948

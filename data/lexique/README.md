@@ -1,17 +1,25 @@
 # Lexique data used by Neno
 
-This is every fact the Neno app takes from **Lexique 3.83**, and nothing beyond it. It is
-published so that anyone who receives the app can obtain the same data without the copy
-protection an app store applies to a binary, and pass it on as the licence allows.
+This is every fact the Neno app takes from **Lexique 3.83**, **Lexique 4.00** and
+**wordfreq**, and nothing beyond them. It is published so that anyone who receives the app
+can obtain the same data without the copy protection an app store applies to a binary,
+and pass it on as the licences allow.
 
-## Source and licence
+## Sources and licences
 
-Lexique 3.83 by Boris New and Christophe Pallier, <http://www.lexique.org>, licensed
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). **This derived dataset is
-licensed CC BY-SA 4.0 as well.** The licensors give no warranty, and naming them does not
-mean they endorse this app.
+- Lexique 3.83 by Boris New and Christophe Pallier, <http://www.lexique.org>, licensed
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Gender and verb forms.
+- Lexique 4.00 by Boris New, Christophe Pallier, Gauvain Schalchli, Jessica Bourgin and
+  Manuel Gimenes, <http://www.lexique.org>, licensed CC BY-SA 4.0. Part of the rank.
+- wordfreq 3.1.1 by Robyn Speer, <https://github.com/rspeer/wordfreq>, data licensed
+  CC BY-SA 4.0, built from subtitles, Wikipedia, news, books, web text and social media.
+  Part of the rank.
 
-The authors ask that the papers behind the database be cited in any derivative work:
+**This derived dataset is licensed CC BY-SA 4.0 as well.** The licensors give no warranty,
+and naming them does not mean they endorse this app.
+
+The Lexique authors ask that the papers behind the database be cited in any derivative
+work:
 
 - New, B., Pallier, C., Ferrand, L., & Matos, R. (2001). Une base de données lexicales du
   français contemporain sur internet: LEXIQUE. *L'Année Psychologique*, 101, 447 to 462.
@@ -19,28 +27,31 @@ The authors ask that the papers behind the database be cited in any derivative w
   lexical database. *Behavior Research Methods, Instruments, & Computers*, 36, 516 to 524.
 - New, B., Brysbaert, M., Véronis, J., & Pallier, C. (2007). The use of film subtitles to
   estimate word frequencies. *Applied Psycholinguistics*, 28, 661 to 677.
+- New, B., Pallier, C., Schalchli, G., Bourgin, J., & Gimenes, M. (2026). Lexique 4: a
+  major upgrade of the « Lexique » French lexical database. *Behavior Research Methods*.
+
+And wordfreq: Speer, R. (2022). rspeer/wordfreq. Zenodo.
 
 ## What was changed
 
-Lexique has 142,695 rows and 35 columns. This dataset is derived from ten of those
-columns: ortho, lemme, cgram, genre, nombre, freqlemfilms2, freqlemlivres, freqfilms2,
-freqlivres, infover.
-
-1. The two lemma frequency columns were averaged per lemma.
-2. The result was filtered to content words, function words being taught through grammar
-   instead.
-3. That list was sorted by frequency, and each word's position in it became the **rank**
-   below. The rank is ours, not a Lexique column. It decides which words the app teaches
-   and in what order.
-4. Gender was resolved to one value per noun, by the more frequent form where Lexique
-   lists both.
-5. Verb forms were selected by their inflection tags and grouped into tables.
+1. From Lexique 4, the contextual diversity of each word form (in how many of 65,317
+   films and series it occurs) was shared out among the lemmas the form can belong to.
+2. From wordfreq, the frequency of each word form was shared out the same way and summed
+   per lemma.
+3. Each lemma was ranked on both measures, and the geometric mean of its two ranks
+   placed it. A short hand-written list of everyday words that no corpus ranks where a
+   learner needs them (numbers, days, months, food, the body, errands) pulls those words
+   forward. The resulting position is the **rank** below. The rank is ours, not a column
+   of either source. It decides which words the app teaches and in what order.
+4. Gender was resolved to one value per noun from Lexique 3.83, by the more frequent form
+   where Lexique lists both.
+5. Verb forms were selected from Lexique 3.83 by their inflection tags and grouped into tables.
 
 ## Files
 
 | File | Rows | What it holds |
 | --- | --- | --- |
-| `words.csv` | 9 | the card that teaches it, the entry, its lemma, gender, our rank |
+| `words.csv` | 8 | the card that teaches it, the entry, its lemma, gender, our rank |
 | `forms.csv` | 13 | verb, tense, person, inflected form |
 | `items.csv` | 30 | words a grammar drill selects out of Lexique by pattern |
 
