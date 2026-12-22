@@ -54,6 +54,8 @@ And wordfreq: Speer, R. (2022). rspeer/wordfreq. Zenodo.
 | `words.csv` | 8 | the card that teaches it, the entry, its lemma, gender, our rank |
 | `forms.csv` | 13 | verb, tense, person, inflected form |
 | `items.csv` | 30 | words a grammar drill selects out of Lexique by pattern |
+| `paradigms.csv` | | the conjugation tables shown after a verb, verb, tense, person, form |
+| `inflections.csv` | | the plural and feminine forms of the nouns and adjectives the drills ask about |
 
 Everything else in Neno, the prompts, the explanations, the example sentences, the
 exercises and the scheduling, is written by us and is not covered by this licence.
